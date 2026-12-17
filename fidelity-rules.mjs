@@ -39,7 +39,7 @@ export function teachingControls(result,text) {
 export function describeControls(controls,lang) {
     const fr=lang==='fr';
     const count=status=>controls.filter(x=>x.status===status).length;
-    const n=count('present'), result=[];
+    const n=count('present'), result=[controls.length+(fr?' règles examinées':' rules checked')];
     for(const [status,one,many] of [
         ['conflict',fr?'contradiction possible':'possible conflict',fr?'contradictions possibles':'possible conflicts'],
         ['indeterminate',fr?'repère à vérifier':'indicator to review',fr?'repères à vérifier':'indicators to review'],
@@ -49,6 +49,6 @@ export function describeControls(controls,lang) {
         if(c) result.push(c+' '+(c===1?one:many));
     }
     const label=fr?(n>1?'repères détectés':'repère détecté'):(n===1?'indicator detected':'indicators detected');
-    result.push(n+' '+label+(fr?' sur ':' out of ')+controls.length);
+    result.push(n+' '+label);
     return result.join(' · ');
 }

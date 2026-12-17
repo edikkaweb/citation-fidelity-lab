@@ -11,10 +11,10 @@
 <main class="wrap"><section><div><small>01 / Measurement</small><h2>106 complete pairs</h2></div>
 <div><p>Each model produced 107 complete answers out of 108. Two calls failed on different inputs, the French price case for GPT-6 Astra and the French hosting case for Claude Sonnet 5.5. The remaining 106 pairs used identical questions and sentences.</p>
 <table><caption>Four conditions per input · French and English combined</caption><thead><tr><th scope="col">Measure</th><th scope="col">GPT-6 Astra</th><th scope="col">Claude Sonnet 5.5</th></tr></thead><tbody><tr><th scope="row">Verbatim quotes / quotes produced</th><td>341 / 341</td><td>346 / 346</td></tr>
-<tr><th scope="row">Of which a missing condition was cited</th><td>9 / 341</td><td>5 / 346</td></tr>
+<tr><th scope="row">Of which a sentence was cited for a missing condition</th><td>9 / 341</td><td>5 / 346</td></tr>
 <tr><th scope="row">Missing conditions correctly flagged</th><td>74 / 83</td><td>78 / 83</td></tr>
 <tr><th scope="row">Incorrectly reported missing / supplied conditions</th><td>9 / 341</td><td>0 / 341</td></tr></tbody></table>
-<p>Each model received 341 conditions and lacked 83. Quote counts depend on the number of conditions reported present. A neighbouring sentence may cover the same topic. A coding mismatch alone does not establish a hallucination.</p></div></section>
+<p>Across the 424 conditions checked for each model, 341 were present in the supplied text and 83 were missing. Quote counts depend on the number of conditions reported present. A neighbouring sentence may cover the same topic. A coding mismatch alone does not establish a hallucination.</p></div></section>
 <section id="records"><div><small>02 / Original records</small><h2>All 19 disagreements</h2></div>
 <div><p>For each condition F1 to F4, the models had to say whether it appeared in the supplied sentences. These are the declarations that differ. Excerpts retain their original language.</p>
 <p>Of 83 missing conditions, 71 were flagged by both models and 2 by neither. The remaining 10 account for 7 misses by GPT-6 Astra alone and 3 by Claude Sonnet 5.5 alone. Adding 9 disagreements on supplied conditions gives 19.</p>
@@ -117,7 +117,7 @@
 <div><p>Download the repository. From its root, run these commands with Node.js 22 or later. No API key or dependency installation is needed.</p>
 <pre><code>node verify-evidence.mjs
 npm test</code></pre>
-<p>The first command checks 61 SHA-256 references and recomputes the summary. It never calls a model. This prompted diagnostic on three topics provides no semantic score or ranking.</p>
+<p>The first command checks 61 SHA-256 references and recomputes the summary. It never calls a model. The models were asked to justify their answers on three topics. These results provide neither an overall fidelity score nor a ranking.</p>
 <ul><li><a href="attached/results.json">GPT-6 Astra · 108 runs (JSON)</a></li>
 <li><a href="anthropic/results.json">Claude Sonnet 5.5 · 108 runs (JSON)</a></li>
 <li><a href="anthropic/summary.json">Summary and pair identifiers (JSON)</a></li>

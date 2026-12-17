@@ -11,7 +11,7 @@
 <main class="wrap"><section><div><small>01 / Mesure</small><h2>106 paires complètes</h2></div>
 <div><p>Chaque modèle a produit 107 réponses complètes sur 108. Deux appels ont échoué sur des entrées différentes, le prix en français pour GPT-6 Astra et l’hébergement en français pour Claude Sonnet 5.5. Les 106 autres ont reçu les mêmes questions et les mêmes phrases dans les deux séries.</p>
 <table><caption>Quatre conditions par entrée · FR et EN réunis</caption><thead><tr><th scope="col">Indicateur</th><th scope="col">GPT-6 Astra</th><th scope="col">Claude Sonnet 5.5</th></tr></thead><tbody><tr><th scope="row">Citations exactes / citations produites</th><td>341 / 341</td><td>346 / 346</td></tr>
-<tr><th scope="row">Dont une condition absente</th><td>9 / 341</td><td>5 / 346</td></tr>
+<tr><th scope="row">Dont une phrase citée pour une condition absente</th><td>9 / 341</td><td>5 / 346</td></tr>
 <tr><th scope="row">Absences bien signalées</th><td>74 / 83</td><td>78 / 83</td></tr>
 <tr><th scope="row">Absences signalées à tort / conditions présentes</th><td>9 / 341</td><td>0 / 341</td></tr></tbody></table>
 <p>Par modèle, 341 conditions sont présentes et 83 absentes. Le nombre de citations dépend du nombre de conditions déclarées présentes. Une phrase voisine peut parler du même sujet. Un écart au codage ne suffit pas à établir une hallucination.</p></div></section>
@@ -117,7 +117,7 @@
 <div><p>Téléchargez le dépôt. À sa racine, avec Node.js 22 ou plus récent, lancez ces commandes. Aucune clé ni installation de dépendances nécessaire.</p>
 <pre><code>node verify-evidence.mjs
 npm test</code></pre>
-<p>La première commande contrôle 61 références SHA-256 et recalcule la synthèse. Elle ne relance aucun modèle. Ce diagnostic demandé sur trois sujets ne donne ni note de sens ni classement.</p>
+<p>La première commande contrôle 61 références SHA-256 et recalcule la synthèse. Elle ne relance aucun modèle. Les modèles ont dû justifier leurs réponses sur trois sujets. Ces résultats ne donnent ni score global de fidélité ni classement.</p>
 <ul><li><a href="attached/results.json">GPT-6 Astra · 108 essais (JSON)</a></li>
 <li><a href="anthropic/results.json">Claude Sonnet 5.5 · 108 essais (JSON)</a></li>
 <li><a href="anthropic/summary.json">Synthèse et identifiants des paires (JSON)</a></li>
